@@ -1,0 +1,20 @@
+# Private challenge authoring material
+challenge/
+evidence/
+solution/
+
+# Local hash generator: do not publish or commit
+/tools/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Local environment files
+.env
+.env.*
+
+# Vercel local metadata
+.vercel/

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Watsons CTF Challenge Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Go to challenges">
+      
+      <span>watson<span>Hub</span></span>
+    </button>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="challenges">Challenges</button>
+      <button class="tab" data-view="scoreboard">Scoreboard</button>
+    </nav>
+    <div class="player">
+      <span id="playerName">Guest</span>
+      <button id="changeNameBtn" class="ghost-btn" type="button">Set name</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="challengesView" class="view active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Local competition</p>
+          <h1>Challenge Archive</h1>
+        </div>
+        <div class="score-summary">
+          <strong id="headerScore">0</strong>
+          <span>points</span>
+          <div id="headerSolved">0 solved</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search challenges" autocomplete="off">
+        </label>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select>
+        <select id="difficultyFilter" aria-label="Filter by difficulty">
+          <option value="all">All difficulties</option>
+          <option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
+        </select>
+        <label class="toggle"><input id="hideSolved" type="checkbox"><span></span> Hide solved</label>
+      </div>
+
+      <div id="challengeGrid"></div>
+    </section>
+
+    <section id="scoreboardView" class="view">
+      <div class="hero"><div><p class="eyebrow">Your statistics</p><h1>Scoreboard</h1></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Score</span><strong id="statScore">0</strong></article>
+        <article class="stat-card"><span>Solved</span><strong id="statSolved">0</strong></article>
+        <article class="stat-card"><span>Available</span><strong id="statTotal">0</strong></article>
+      </div>
+      <h2 class="section-title">Category progress</h2>
+      <div id="categoryProgress" class="progress-grid"></div>
+    </section>
+  </main>
+
+  <div id="nameModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+    <form id="nameForm" class="modal small-modal">
+      <button type="button" class="modal-close" data-close-name aria-label="Close">×</button>
+      <p class="eyebrow">Player setup</p>
+      <h2 id="nameTitle">Choose a username</h2>
+      <input id="usernameInput" maxlength="24" placeholder="Anonymous" required autocomplete="nickname">
+      <button class="primary-btn" type="submit">Save &amp; continue</button>
+    </form>
+  </div>
+
+  <div id="challengeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
+    <article class="modal challenge-modal">
+      <button type="button" class="modal-close" id="closeChallenge" aria-label="Close">×</button>
+      <div id="challengeDetails"></div>
+    </article>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="challenges.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
