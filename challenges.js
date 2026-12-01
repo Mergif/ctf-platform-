@@ -4,8 +4,8 @@
 const CHALLENGES = [
   
   {
-    id: 'neele-files',
-    title: 'The Neele Files',
+    id: '1926',
+    title: '1926',
     category: 'osint',
     difficulty: 'Easy',
     points: 250,
@@ -17,6 +17,6 @@ const CHALLENGES = [
     files: [],
     connection: '',
     salt: '/7zdjqA1gWC6UpjMh9EYmQ==',
-    flagHash: '81a03824511194082997c645ee4f98a021bf29ff58a0a9819a0fc9c6bbd947cb'
+    flagHash: 'f3025ba9c4bb319215e676796468cade26b23b552fb24be83118999b211b3ca'
   }
 ];
